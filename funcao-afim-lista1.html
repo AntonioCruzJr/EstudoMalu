@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Função do 1.º grau · PAS 1</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--muted:#5d646d;--line:#e3e0d8;--accent:#1d5fa8;--soft:#eaf1fa;--ok:#1f7a45;--okbg:#e7f5ec;--no:#b3261e;--nobg:#fcebea;--bl:#8a6d1d;--blbg:#fbf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e8e6e1;--muted:#a3a8ae;--line:#33373c;--accent:#6aa5e8;--soft:#1c2a3a;--ok:#5cc58a;--okbg:#17301f;--no:#f08a82;--nobg:#3a1c1a;--bl:#e0c070;--blbg:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.4rem;margin:4px 0}.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.98rem;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+details.sec>summary{cursor:pointer;font-weight:800;font-size:1.08rem;list-style:none}
+details.sec>summary::before{content:"▸ ";color:var(--accent)}details.sec[open]>summary::before{content:"▾ "}
+h3{font-size:1rem;margin:14px 0 4px;color:var(--accent)}
+.box{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.ex{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0}
+.warn{background:var(--blbg);border-radius:10px;padding:10px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:6px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--soft)}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px}.frac span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.rules{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.stat{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:12px}.stat b{color:var(--ink)}
+.block h2{font-size:1.05rem;margin:0 0 6px}.ctx{font-size:.95rem;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.item{border-top:1px solid var(--line);padding:12px 0 4px}
+.ih{font-size:.82rem;color:var(--muted);margin-bottom:4px}.ih b{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:0 6px;border-radius:6px;border:1px solid var(--line);margin-left:6px}
+.st{margin:0 0 8px}.op{margin:2px 0 8px 0;padding-left:0;list-style:none}.op li{margin:2px 0}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1;min-width:58px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer}
+.opts button.blank{flex:0 0 auto;padding:0 12px;font-weight:600;color:var(--muted)}
+.opts input{flex:1;min-width:110px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem;padding:0 12px;letter-spacing:.2em}
+.opts button.sel.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.sel.no{background:var(--no);border-color:var(--no);color:#fff}.opts button.sel.bl{background:var(--bl);border-color:var(--bl);color:#fff}
+.opts button.right{border-color:var(--ok);color:var(--ok)}.opts button:disabled,.opts input:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fb.ok{display:block;background:var(--okbg)}.fb.no{display:block;background:var(--nobg)}.fb.bl{display:block;background:var(--blbg)}.fb strong{display:block;margin-bottom:3px}
+.end{text-align:center}.end .n{font-size:2.2rem;font-weight:800;color:var(--accent)}
+.btn{margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.hide{display:none}
+</style></head><body><main>
+<h1>Função do 1.º grau (função afim)</h1>
+<p class="sub">Matemática · PAS 1 UnB. Teoria resumida e 15 itens inéditos no estilo Cebraspe, com correção e explicação.</p>
+<div class="tabs"><button id="tT" class="on">📘 Teoria</button><button id="tQ">✏️ 15 questões</button></div>
+
+<section id="teoria">
+<details class="sec card" open><summary>1. O que é a função afim</summary>
+<p>Função do 1.º grau (afim) é toda função da forma <span class="f">f(x) = ax + b</span>, com a ≠ 0.</p>
+<table><tr><th>Coeficiente</th><th>Nome</th><th>Significado</th></tr>
+<tr><td><b>a</b></td><td>coeficiente angular (taxa de variação)</td><td>quanto f(x) muda quando x aumenta 1 unidade</td></tr>
+<tr><td><b>b</b></td><td>coeficiente linear (valor inicial)</td><td>valor de f quando x = 0; onde a reta corta o eixo y</td></tr></table>
+<div class="ex"><b>Exemplo.</b> Conta de luz: R$ 15 fixos + R$ 0,80 por kWh → f(x) = 0,8x + 15. Aqui a = 0,8 (preço por kWh) e b = 15 (taxa fixa).</div>
+</details>
+<details class="sec card"><summary>2. Gráfico, crescimento e zero</summary>
+<p>O gráfico é sempre uma <b>reta</b>.</p>
+<table><tr><td>a &gt; 0</td><td>função <b>crescente</b> (reta sobe)</td></tr><tr><td>a &lt; 0</td><td>função <b>decrescente</b> (reta desce)</td></tr></table>
+<div class="box"><b>Zero (raiz):</b> valor de x em que f(x) = 0 → <span class="f">x = −b/a</span>. É onde a reta corta o eixo x.</div>
+<div class="ex">f(x) = −2x + 8 → decrescente; zero em x = 4; corta o eixo y em 8.</div>
+<h3>Estudo do sinal</h3><p>Para a &gt; 0: f(x) &lt; 0 antes da raiz e f(x) &gt; 0 depois. Para a &lt; 0, o contrário.</p>
+</details>
+<details class="sec card"><summary>3. Achar a função a partir de dois pontos</summary>
+<div class="box"><span class="f">a = Δy / Δx = (y₂ − y₁) / (x₂ − x₁)</span>. Depois substitua um ponto para achar b.</div>
+<div class="ex">Pontos (1, 5) e (4, 11): a = (11 − 5)/(4 − 1) = 2. Em (1, 5): 5 = 2·1 + b → b = 3. Logo <b>f(x) = 2x + 3</b>.</div>
+<div class="warn"><b>Armadilha:</b> mantenha a mesma ordem em cima e embaixo (y₂ − y₁ com x₂ − x₁). Cuidado com sinais negativos: 3 − (−1) = 4.</div>
+</details>
+<details class="sec card"><summary>4. Linear × afim (proporcionalidade)</summary>
+<table><tr><th></th><th>Linear: f(x) = ax</th><th>Afim: f(x) = ax + b, b ≠ 0</th></tr>
+<tr><td>Passa pela origem?</td><td>sim</td><td>não</td></tr>
+<tr><td>Proporcional?</td><td><b>sim</b>: dobra x, dobra f(x)</td><td><b>não</b></td></tr></table>
+<p>Mas, na afim, as <b>variações</b> são proporcionais: Δy = a · Δx.</p>
+<div class="warn"><b>Armadilha do PAS:</b> item afirma que o preço é "diretamente proporcional" à quantidade quando há taxa fixa. É <b>Errado</b>.</div>
+</details>
+<details class="sec card"><summary>5. Comparar dois planos (interseção)</summary>
+<p>Para saber quando um plano fica mais barato, iguale as funções e resolva: o x encontrado é o ponto de empate.</p>
+<div class="ex">Plano A: 50 + 2x; plano B: 5x. Empate: 50 + 2x = 5x → x = 16,7. Até 16 unidades, B é mais barato; a partir de 17, A é mais barato.</div>
+<p>Retas <b>paralelas</b> têm o mesmo a e nunca se cruzam. Retas com a diferentes sempre se cruzam em um ponto.</p>
+</details>
+<div class="card"><b>Checklist antes de marcar no PAS</b><br>1. Quem é a (taxa) e quem é b (fixo)? 2. a &gt; 0 sobe, a &lt; 0 desce. 3. Zero: f(x) = 0. 4. Só é proporcional se b = 0. 5. Confira unidades (horas × minutos). 6. Na dúvida no Certo/Errado, deixe em branco.</div>
+<button class="btn" id="goQ">Ir para as 15 questões →</button>
+</section>
+
+<section id="questoes" class="hide">
+<p class="rules"><b>Pontuação do PAS:</b> Certo/Errado: +1 / <b>−1</b>. Múltipla escolha: +2 / <b>−0,67</b>. Numérico: +2 / 0. Em branco: 0.</p>
+<div class="stat"><span><b id="done">0</b> de 15 · ✅ <b id="nok">0</b> · ❌ <b id="nno">0</b> · ⬜ <b id="nbl">0</b></span><span>Pontos: <b id="pts">0</b></span></div>
+<div id="list"></div>
+<div class="card end hide" id="end"><div class="n" id="en"></div><div id="et"></div><button class="btn" id="again">Refazer</button></div>
+</section>
+<script>
+const B=[{"title": "Corrida de táxi", "ctx": "Em uma cidade, a corrida de táxi custa R$ 6,00 de bandeirada mais R$ 3,00 por quilômetro rodado. Seja P(x) o preço, em reais, de uma corrida de x km.", "items": [{"t": "A", "s": "Uma corrida de 10 km custa R$ 36,00.", "a": "C", "e": "P(x) = 3x + 6. P(10) = 30 + 6 = <b>36</b>.", "n": 1}, {"t": "A", "s": "O preço da corrida é diretamente proporcional à distância percorrida.", "a": "E", "e": "Há um valor fixo (b = 6), então a função é <b>afim, não linear</b>. Teste: 10 km custam R$ 36, mas 20 km custam R$ 66, e não R$ 72. Só há proporcionalidade quando b = 0.", "n": 2}, {"t": "B", "s": "Calcule a maior distância inteira, em km, que um passageiro com R$ 75,00 pode percorrer.", "a": "23", "e": "3x + 6 ≤ 75 → 3x ≤ 69 → x ≤ <b>23</b> km.", "n": 3}]}, {"title": "Reta definida por dois pontos", "ctx": "O gráfico de uma função afim f(x) = ax + b passa pelos pontos (−1, 7) e (3, −5).", "items": [{"t": "A", "s": "O coeficiente angular de f é igual a −3.", "a": "C", "e": "a = Δy/Δx = (−5 − 7)/(3 − (−1)) = −12/4 = <b>−3</b>.", "n": 4}, {"t": "A", "s": "A função f é crescente.", "a": "E", "e": "Como a = −3 < 0, f é <b>decrescente</b>: quando x aumenta, f(x) diminui.", "n": 5}, {"t": "C", "s": "O zero da função f é", "o": ["3/4.", "4/3.", "4.", "−4/3."], "a": "B", "e": "7 = −3·(−1) + b → b = 4. f(x) = −3x + 4 = 0 → x = <b>4/3</b>.", "n": 6}]}, {"title": "Celsius e Fahrenheit", "ctx": "A temperatura em graus Fahrenheit (F) relaciona-se com a temperatura em graus Celsius (C) pela função F = 1,8C + 32.", "items": [{"t": "A", "s": "Uma variação de 10 °C corresponde a uma variação de 18 °F.", "a": "C", "e": "A taxa de variação é a = 1,8: ΔF = 1,8 · ΔC = 1,8 · 10 = <b>18 °F</b>. O 32 não entra em variações.", "n": 7}, {"t": "A", "s": "Se a temperatura em Brasília subiu de 15 °C para 30 °C, então a temperatura em graus Fahrenheit também dobrou.", "a": "E", "e": "15 °C = 59 °F e 30 °C = 86 °F. 86 não é o dobro de 59. Dobrar só funciona com função <b>linear</b> (sem o termo independente).", "n": 8}]}, {"title": "Esvaziamento de um reservatório", "ctx": "Um reservatório com 12.000 L de água começa a ser esvaziado com vazão constante. Após 2 horas, restam 9.600 L. Seja V(t) o volume, em litros, t horas após o início.", "items": [{"t": "A", "s": "A vazão de saída é de 20 L por minuto.", "a": "C", "e": "Saíram 2.400 L em 2 h → 1.200 L/h = 1.200 ÷ 60 = <b>20 L/min</b>. V(t) = 12.000 − 1.200t.", "n": 9}, {"t": "B", "s": "Calcule, em horas, o tempo necessário para o reservatório ficar vazio.", "a": "10", "e": "12.000 − 1.200t = 0 → t = <b>10 h</b> (é o zero da função).", "n": 10}, {"t": "A", "s": "Após 5 horas, o reservatório estará com exatamente 40% da capacidade inicial.", "a": "E", "e": "V(5) = 12.000 − 6.000 = 6.000 L = <b>50%</b>, e não 40%.", "n": 11}]}, {"title": "Escolha de academia", "ctx": "A academia X cobra matrícula de R$ 120,00 e mensalidade de R$ 80,00. A academia Y não cobra matrícula, e a mensalidade é de R$ 100,00. Sejam X(n) e Y(n) os gastos totais em n meses.", "items": [{"t": "A", "s": "Os gráficos de X(n) e Y(n) são retas paralelas.", "a": "E", "e": "X(n) = 80n + 120 e Y(n) = 100n. Retas paralelas têm o <b>mesmo coeficiente angular</b>; aqui são 80 e 100, então as retas se cruzam.", "n": 12}, {"t": "B", "s": "Calcule o menor número de meses de contrato a partir do qual a academia X fica mais barata que a Y.", "a": "7", "e": "80n + 120 < 100n → 120 < 20n → n > 6. Em 6 meses o custo é igual (R$ 600); o menor inteiro é <b>7</b>.", "n": 13}]}, {"title": "Duas retas e um triângulo", "ctx": "Considere as funções f(x) = 2x − 3 e g(x) = −x + 6, representadas no plano cartesiano.", "items": [{"t": "C", "s": "O ponto de interseção dos gráficos de f e g é", "o": ["(3, 3).", "(2, 1).", "(3, −3).", "(9, 15)."], "a": "A", "e": "2x − 3 = −x + 6 → 3x = 9 → x = 3; y = 2·3 − 3 = 3. Ponto <b>(3, 3)</b>.", "n": 14}, {"t": "A", "s": "A área do triângulo formado pelos gráficos de f e g e pelo eixo das abscissas é inferior a 7 unidades de área.", "a": "C", "e": "Zeros: f em x = 1,5 e g em x = 6 → base 4,5. Altura = y do ponto (3, 3) = 3. Área = 4,5 · 3 ÷ 2 = <b>6,75</b> < 7.", "n": 15}]}];
+const PTS={A:[1,-1],B:[2,0],C:[2,-0.667]};let res={};
+const fmt=x=>(Math.round(x*100)/100).toString().replace(".",",");
+function upd(){let ok=0,no=0,bl=0,p=0,mx=0,n=0;B.forEach(b=>b.items.forEach(it=>{n++;mx+=PTS[it.t][0];const r=res[it.n];if(!r)return;if(r==="ok"){ok++;p+=PTS[it.t][0]}else if(r==="no"){ok+=0;no++;p+=PTS[it.t][1]}else bl++;}));
+done.textContent=ok+no+bl;nok.textContent=ok;nno.textContent=no;nbl.textContent=bl;pts.textContent=fmt(p);
+const e=document.getElementById("end");if(ok+no+bl===n){e.classList.remove("hide");en.textContent=fmt(p)+" / "+mx;et.textContent=`${ok} acerto(s), ${no} erro(s), ${bl} em branco`;}else e.classList.add("hide");}
+function render(){const L=document.getElementById("list");L.innerHTML="";
+B.forEach(b=>{const d=document.createElement("div");d.className="card block";d.innerHTML=`<h2>${b.title}</h2><div class="ctx">${b.ctx}</div>`;
+b.items.forEach(it=>{const w=document.createElement("div");w.className="item";
+let opts=it.t==="A"?`<button data-v="C">Certo</button><button data-v="E">Errado</button>`:it.t==="C"?["A","B","C","D"].map(l=>`<button data-v="${l}">${l}</button>`).join(""):`<input inputmode="numeric" maxlength="3" placeholder="000"><button data-v="ok">Responder</button>`;
+w.innerHTML=`<div class="ih"><b>Item ${it.n}</b><span class="tag">${it.t==="A"?"Certo/Errado":it.t==="C"?"Múltipla escolha":"Numérico (000 a 999)"}</span></div><p class="st">${it.s}</p>${it.o?`<ul class="op">${it.o.map((x,i)=>`<li><b>${"ABCD"[i]})</b> ${x}</li>`).join("")}</ul>`:""}<div class="opts">${opts}<button class="blank" data-v="-">Em branco</button></div><div class="fb"></div>`;
+w.querySelectorAll(".opts button").forEach(x=>x.onclick=()=>{let v=x.dataset.v;if(v==="ok"){v=w.querySelector("input").value.trim();if(!v)return;v=String(parseInt(v,10));}answer(it,v,w,x)});d.appendChild(w)});L.appendChild(d)});upd();}
+function answer(it,v,w,btn){if(res[it.n])return;const s=v==="-"?"bl":(v===it.a?"ok":"no");res[it.n]=s;
+w.querySelectorAll("button,input").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right")});btn.classList.add("sel",s);
+const lab=it.t==="A"?(it.a==="C"?"Certo":"Errado"):it.t==="C"?"Alternativa "+it.a:it.a.padStart(3,"0");
+const p=s==="ok"?PTS[it.t][0]:s==="no"?PTS[it.t][1]:0;const f=w.querySelector(".fb");f.className="fb "+s;
+f.innerHTML=`<strong>${s==="ok"?"Acertou!":s==="no"?"Não foi dessa vez.":"Deixou em branco."} Gabarito: ${lab} · ${p>0?"+":""}${fmt(p)} ponto(s)</strong>${it.e}`;upd();}
+function tab(q){teoria.classList.toggle("hide",q);questoes.classList.toggle("hide",!q);tT.classList.toggle("on",!q);tQ.classList.toggle("on",q);window.scrollTo({top:0})}
+tT.onclick=()=>tab(false);tQ.onclick=()=>tab(true);goQ.onclick=()=>tab(true);
+again.onclick=()=>{res={};render();window.scrollTo({top:0,behavior:"smooth"})};render();
+</script></main><script src="config.js"></script><script src="salvar.js"></script></body></html>
