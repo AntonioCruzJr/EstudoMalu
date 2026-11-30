@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funções do 1.º e 2.º graus · Lista 2 · PAS 1</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--muted:#5d646d;--line:#e3e0d8;--accent:#1d5fa8;--soft:#eaf1fa;--ok:#1f7a45;--okbg:#e7f5ec;--no:#b3261e;--nobg:#fcebea;--bl:#8a6d1d;--blbg:#fbf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e8e6e1;--muted:#a3a8ae;--line:#33373c;--accent:#6aa5e8;--soft:#1c2a3a;--ok:#5cc58a;--okbg:#17301f;--no:#f08a82;--nobg:#3a1c1a;--bl:#e0c070;--blbg:#3a321a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.4rem;margin:4px 0}.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.98rem;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+details.sec>summary{cursor:pointer;font-weight:800;font-size:1.08rem;list-style:none}
+details.sec>summary::before{content:"▸ ";color:var(--accent)}details.sec[open]>summary::before{content:"▾ "}
+h3{font-size:1rem;margin:14px 0 4px;color:var(--accent)}
+.box{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.ex{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0}
+.warn{background:var(--blbg);border-radius:10px;padding:10px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:6px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--soft)}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px}.frac span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.rules{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.stat{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:12px}.stat b{color:var(--ink)}
+.block h2{font-size:1.05rem;margin:0 0 6px}.ctx{font-size:.95rem;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.item{border-top:1px solid var(--line);padding:12px 0 4px}
+.ih{font-size:.82rem;color:var(--muted);margin-bottom:4px}.ih b{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:0 6px;border-radius:6px;border:1px solid var(--line);margin-left:6px}
+.st{margin:0 0 8px}.op{margin:2px 0 8px 0;padding-left:0;list-style:none}.op li{margin:2px 0}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1;min-width:58px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer}
+.opts button.blank{flex:0 0 auto;padding:0 12px;font-weight:600;color:var(--muted)}
+.opts input{flex:1;min-width:110px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem;padding:0 12px;letter-spacing:.2em}
+.opts button.sel.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.sel.no{background:var(--no);border-color:var(--no);color:#fff}.opts button.sel.bl{background:var(--bl);border-color:var(--bl);color:#fff}
+.opts button.right{border-color:var(--ok);color:var(--ok)}.opts button:disabled,.opts input:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fb.ok{display:block;background:var(--okbg)}.fb.no{display:block;background:var(--nobg)}.fb.bl{display:block;background:var(--blbg)}.fb strong{display:block;margin-bottom:3px}
+.end{text-align:center}.end .n{font-size:2.2rem;font-weight:800;color:var(--accent)}
+.btn{margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.hide{display:none}
+</style></head><body><main>
+<h1>Funções do 1.º e 2.º graus · Lista 2</h1>
+<p class="sub">Matemática · PAS 1 UnB. Teoria resumida e 15 itens inéditos no estilo Cebraspe, de nível médio e difícil: 5 de função do 1.º grau e 10 de função do 2.º grau.</p>
+<div class="tabs"><button id="tT" class="on">📘 Teoria</button><button id="tQ">✏️ 15 questões</button></div>
+
+<section id="teoria">
+<details class="sec card" open><summary>1. Forma e concavidade</summary>
+<p>Função quadrática (2.º grau): <span class="f">f(x) = ax² + bx + c</span>, com a ≠ 0. O gráfico é uma <b>parábola</b>.</p>
+<table><tr><td>a &gt; 0</td><td>concavidade <b>para cima</b> (∪) → tem <b>mínimo</b></td></tr><tr><td>a &lt; 0</td><td>concavidade <b>para baixo</b> (∩) → tem <b>máximo</b></td></tr><tr><td>c</td><td>onde a parábola corta o eixo y: ponto (0, c)</td></tr></table>
+</details>
+<details class="sec card"><summary>2. Raízes: Δ e Bhaskara</summary>
+<div class="box"><span class="f">Δ = b² − 4ac</span> &nbsp;&nbsp; <span class="f">x = (−b ± √Δ) / 2a</span></div>
+<table><tr><td>Δ &gt; 0</td><td>duas raízes reais diferentes (corta o eixo x em 2 pontos)</td></tr><tr><td>Δ = 0</td><td>uma raiz (dupla): a parábola só <b>toca</b> o eixo x</td></tr><tr><td>Δ &lt; 0</td><td>nenhuma raiz real: não toca o eixo x</td></tr></table>
+<h3>Atalho: soma e produto</h3><p>x₁ + x₂ = <b>−b/a</b> e x₁ · x₂ = <b>c/a</b>.</p>
+<div class="ex">x² − 7x + 10: soma 7, produto 10 → raízes <b>2 e 5</b>.</div>
+<h3>Quando c = 0</h3><p>Fatore: −5t² + 20t = 5t(4 − t) → t = 0 ou t = 4. Não precisa de Bhaskara.</p>
+</details>
+<details class="sec card"><summary>3. Vértice: máximo e mínimo</summary>
+<div class="box"><span class="f">xv = −b / 2a</span> &nbsp;&nbsp; <span class="f">yv = −Δ / 4a</span> (ou calcule f(xv))</div>
+<p>O <b>xv</b> diz <i>quando/quanto</i> (tempo, quantidade); o <b>yv</b> diz <i>o valor máximo ou mínimo</i> (altura, lucro).</p>
+<div class="ex">f(x) = −x² + 6x: xv = 3; yv = f(3) = 9 → máximo 9 em x = 3.</div>
+<h3>Simetria</h3><p>A parábola é simétrica em relação à reta x = xv. O xv é a <b>média das raízes</b>: raízes 2 e 8 → xv = 5. Pontos à mesma distância do vértice têm a mesma altura.</p>
+<h3>Forma canônica</h3><p><span class="f">f(x) = a(x − xv)² + yv</span>. Útil quando o problema dá o vértice e mais um ponto.</p>
+</details>
+<details class="sec card"><summary>4. Estudo do sinal</summary>
+<table><tr><th></th><th>entre as raízes</th><th>fora das raízes</th></tr><tr><td>a &gt; 0 (∪)</td><td>f(x) <b>&lt; 0</b></td><td>f(x) &gt; 0</td></tr><tr><td>a &lt; 0 (∩)</td><td>f(x) <b>&gt; 0</b></td><td>f(x) &lt; 0</td></tr></table>
+<div class="ex">Lucro L(x) = −x² + 30x − 200 (raízes 10 e 20): lucro positivo entre 10 e 20; prejuízo abaixo de 10 e acima de 20.</div>
+</details>
+<details class="sec card"><summary>5. Aplicações que caem no PAS</summary>
+<table><tr><th>Situação</th><th>O que pedem</th><th>Como resolver</th></tr>
+<tr><td>Lançamento: h(t) = −5t² + v₀t</td><td>tempo até a altura máxima; altura máxima; tempo no ar</td><td>tv; h(tv); raiz não nula (= 2·tv)</td></tr>
+<tr><td>Lucro = receita − custo</td><td>quantidade ótima; lucro máximo; faixa de lucro</td><td>xv; yv; sinal entre as raízes</td></tr>
+<tr><td>Área com perímetro fixo</td><td>área máxima</td><td>monte A(x) e ache o vértice</td></tr></table>
+<div class="warn"><b>Armadilhas:</b> confundir xv (quando) com yv (quanto); esquecer o sinal de a em −b/2a; dizer "toca o chão em 5 s" quando a raiz é 4.</div>
+</details>
+<details class="sec card"><summary>6. Função do 1.º grau: resumo</summary>
+<p>f(x) = ax + b: <b>a</b> = quanto muda a cada unidade; <b>b</b> = valor fixo (corte no eixo y).</p>
+<ul><li>Só é <b>proporcional</b> se b = 0 (passa pela origem). Taxa fixa → <b>não</b> dobra quando x dobra.</li>
+<li><b>Variação</b> usa só o a: Δy = a · Δx (o b some).</li>
+<li>"Mais barato" é desigualdade <b>estrita</b>: no ponto de empate os custos são iguais; a resposta é o inteiro seguinte.</li></ul>
+</details>
+<div class="card"><b>Checklist</b><br>1. Sinal de a: ∪ ou ∩? 2. Δ diz quantas raízes. 3. xv = −b/2a; yv = f(xv). 4. Sinal entre as raízes é o contrário do sinal de a. 5. Na dúvida no Certo/Errado, deixe em branco.</div>
+<button class="btn" id="goQ">Ir para as 15 questões →</button>
+</section>
+
+<section id="questoes" class="hide">
+<p class="rules"><b>Pontuação do PAS:</b> Certo/Errado: +1 / <b>−1</b>. Múltipla escolha: +2 / <b>−0,67</b>. Numérico: +2 / 0. Em branco: 0.</p>
+<div class="stat"><span><b id="done">0</b> de 15 · ✅ <b id="nok">0</b> · ❌ <b id="nno">0</b> · ⬜ <b id="nbl">0</b></span><span>Pontos: <b id="pts">0</b></span></div>
+<div id="list"></div>
+<div class="card end hide" id="end"><div class="n" id="en"></div><div id="et"></div><button class="btn" id="again">Refazer</button></div>
+</section>
+<script>
+const B=[{"title": "1.º grau · Dois reservatórios", "ctx": "No instante t = 0, o reservatório A contém 800 L de água e passa a receber 30 L por minuto; o reservatório B contém 2.000 L e passa a perder 50 L por minuto. As vazões são constantes.", "items": [{"t": "B", "s": "Calcule, em minutos, o instante em que os dois reservatórios terão o mesmo volume.", "a": "15", "e": "A(t) = 800 + 30t e B(t) = 2.000 − 50t. Igualando: 80t = 1.200 → <b>t = 15 min</b>.", "n": 1}, {"t": "A", "s": "No instante em que os volumes se igualam, cada reservatório contém 1.300 L.", "a": "E", "e": "A(15) = 800 + 30 · 15 = <b>1.250 L</b> (confira: B(15) = 2.000 − 750 = 1.250 L).", "n": 2}]}, {"title": "1.º grau · Lei a partir de dois valores", "ctx": "Uma função afim f satisfaz f(2) = 7 e f(5) = 16.", "items": [{"t": "A", "s": "Para todo número real x, f(x + 1) − f(x) = 3.", "a": "C", "e": "a = (16 − 7)/(5 − 2) = 3. Na função afim, aumentar x em 1 sempre soma <b>a = 3</b>: f(x + 1) − f(x) = a.", "n": 3}, {"t": "C", "s": "O valor de f(−1) + f(10) é", "o": ["27.", "29.", "31.", "33."], "a": "B", "e": "7 = 3 · 2 + b → b = 1, então f(x) = 3x + 1. f(−1) = −2 e f(10) = 31 → soma <b>29</b>.", "n": 4}]}, {"title": "1.º grau · Depreciação", "ctx": "Um carro comprado por R$ 60.000,00 perde valor de forma linear com o tempo. Quatro anos após a compra, ele vale R$ 42.000,00.", "items": [{"t": "A", "s": "O carro passa a valer menos da metade do preço de compra a partir do 6.º ano completo após a compra.", "a": "E", "e": "Perda de 18.000 em 4 anos → R$ 4.500 por ano. V(t) = 60.000 − 4.500t < 30.000 → t > 6,67. Com 6 anos, V = 33.000 (mais da metade); só com <b>7 anos</b> fica abaixo (28.500).", "n": 5}]}, {"title": "2.º grau · Cercado à beira do rio", "ctx": "Um produtor dispõe de 80 m de tela para cercar um terreno retangular à margem de um rio. O lado à margem do rio não será cercado. Seja x a medida, em metros, de cada lado perpendicular ao rio.", "items": [{"t": "B", "s": "Calcule, em m², a maior área que pode ser cercada.", "a": "800", "e": "Lado paralelo ao rio: 80 − 2x. A(x) = x(80 − 2x) = −2x² + 80x. xv = −80/(−4) = 20 → A(20) = 20 · 40 = <b>800 m²</b>.", "n": 6}, {"t": "A", "s": "Na situação de área máxima, o lado paralelo ao rio mede o dobro de cada lado perpendicular a ele.", "a": "C", "e": "Lados de 20 m e 80 − 40 = <b>40 m</b>: o lado paralelo mede o dobro.", "n": 7}]}, {"title": "2.º grau · Lançamento do alto de um prédio", "ctx": "Uma bola é lançada verticalmente para cima do alto de um prédio, e sua altura em relação ao solo, em metros, t segundos após o lançamento, é h(t) = −5t² + 30t + 35.", "items": [{"t": "A", "s": "A altura máxima atingida pela bola é de 80 m.", "a": "C", "e": "tv = −30/(−10) = 3 s; h(3) = −45 + 90 + 35 = <b>80 m</b>.", "n": 8}, {"t": "B", "s": "Calcule, em segundos, o tempo decorrido desde o lançamento até a bola tocar o solo.", "a": "7", "e": "−5t² + 30t + 35 = 0 → t² − 6t − 7 = 0 → (t − 7)(t + 1) = 0 → <b>t = 7 s</b> (t = −1 não serve).", "n": 9}, {"t": "A", "s": "A bola permanece acima de 60 m de altura por mais de 4 segundos.", "a": "E", "e": "−5t² + 30t + 35 > 60 → t² − 6t + 5 < 0 → 1 < t < 5. São <b>exatamente 4 s</b>, não mais que 4.", "n": 10}]}, {"title": "2.º grau · Parâmetro e discriminante", "ctx": "Considere a função f(x) = mx² − 4x + 1, em que m é um número real não nulo.", "items": [{"t": "C", "s": "A função f tem duas raízes reais distintas se, e somente se,", "o": ["m < 4.", "m < 4 e m ≠ 0.", "m > 4.", "0 < m < 4."], "a": "B", "e": "Δ = 16 − 4m > 0 → m < 4. Como f é quadrática, m ≠ 0. Resposta: <b>m < 4 e m ≠ 0</b> (m negativo também serve: ex. m = −1 dá Δ = 20).", "n": 11}, {"t": "A", "s": "Para m = 4, o gráfico de f tangencia o eixo das abscissas no ponto (1/2, 0).", "a": "C", "e": "m = 4 → Δ = 16 − 16 = 0 (raiz dupla). x = −b/2a = 4/8 = <b>1/2</b>. Confira: 4x² − 4x + 1 = (2x − 1)².", "n": 12}]}, {"title": "2.º grau · Receita máxima", "ctx": "Uma empresa de ônibus intermunicipal cobra R$ 50,00 por passagem e vende 400 passagens por dia. Uma pesquisa indicou que, para cada R$ 1,00 de desconto no preço, são vendidas 20 passagens a mais por dia.", "items": [{"t": "A", "s": "A receita diária máxima é obtida com a passagem a R$ 35,00.", "a": "C", "e": "Com desconto d: R(d) = (50 − d)(400 + 20d). Raízes d = 50 e d = −20 → dv = (50 − 20)/2 = 15. Preço = 50 − 15 = <b>R$ 35</b>.", "n": 13}, {"t": "C", "s": "A receita diária máxima da empresa é", "o": ["R$ 20.000,00.", "R$ 22.500,00.", "R$ 24.500,00.", "R$ 25.000,00."], "a": "C", "e": "R(15) = 35 × (400 + 300) = 35 × 700 = <b>R$ 24.500</b>. (Sem desconto: 50 × 400 = R$ 20.000.)", "n": 14}]}, {"title": "2.º grau · Inequação", "ctx": "Considere as funções f(x) = x² − 4x + 3 e g(x) = x − 1.", "items": [{"t": "A", "s": "O conjunto solução da inequação f(x) ≤ g(x) é o intervalo [1, 3].", "a": "E", "e": "x² − 4x + 3 ≤ x − 1 → x² − 5x + 4 ≤ 0 → raízes 1 e 4; a &gt; 0, então vale entre as raízes: <b>[1, 4]</b>. ([1, 3] é onde f ≤ 0.)", "n": 15}]}];
+const PTS={A:[1,-1],B:[2,0],C:[2,-0.667]};let res={};
+const fmt=x=>(Math.round(x*100)/100).toString().replace(".",",");
+function upd(){let ok=0,no=0,bl=0,p=0,mx=0,n=0;B.forEach(b=>b.items.forEach(it=>{n++;mx+=PTS[it.t][0];const r=res[it.n];if(!r)return;if(r==="ok"){ok++;p+=PTS[it.t][0]}else if(r==="no"){ok+=0;no++;p+=PTS[it.t][1]}else bl++;}));
+done.textContent=ok+no+bl;nok.textContent=ok;nno.textContent=no;nbl.textContent=bl;pts.textContent=fmt(p);
+const e=document.getElementById("end");if(ok+no+bl===n){e.classList.remove("hide");en.textContent=fmt(p)+" / "+mx;et.textContent=`${ok} acerto(s), ${no} erro(s), ${bl} em branco`;}else e.classList.add("hide");}
+function render(){const L=document.getElementById("list");L.innerHTML="";
+B.forEach(b=>{const d=document.createElement("div");d.className="card block";d.innerHTML=`<h2>${b.title}</h2><div class="ctx">${b.ctx}</div>`;
+b.items.forEach(it=>{const w=document.createElement("div");w.className="item";
+let opts=it.t==="A"?`<button data-v="C">Certo</button><button data-v="E">Errado</button>`:it.t==="C"?["A","B","C","D"].map(l=>`<button data-v="${l}">${l}</button>`).join(""):`<input inputmode="numeric" maxlength="3" placeholder="000"><button data-v="ok">Responder</button>`;
+w.innerHTML=`<div class="ih"><b>Item ${it.n}</b><span class="tag">${it.t==="A"?"Certo/Errado":it.t==="C"?"Múltipla escolha":"Numérico (000 a 999)"}</span></div><p class="st">${it.s}</p>${it.o?`<ul class="op">${it.o.map((x,i)=>`<li><b>${"ABCD"[i]})</b> ${x}</li>`).join("")}</ul>`:""}<div class="opts">${opts}<button class="blank" data-v="-">Em branco</button></div><div class="fb"></div>`;
+w.querySelectorAll(".opts button").forEach(x=>x.onclick=()=>{let v=x.dataset.v;if(v==="ok"){v=w.querySelector("input").value.trim();if(!v)return;v=String(parseInt(v,10));}answer(it,v,w,x)});d.appendChild(w)});L.appendChild(d)});upd();}
+function answer(it,v,w,btn){if(res[it.n])return;const s=v==="-"?"bl":(v===it.a?"ok":"no");res[it.n]=s;
+w.querySelectorAll("button,input").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right")});btn.classList.add("sel",s);
+const lab=it.t==="A"?(it.a==="C"?"Certo":"Errado"):it.t==="C"?"Alternativa "+it.a:it.a.padStart(3,"0");
+const p=s==="ok"?PTS[it.t][0]:s==="no"?PTS[it.t][1]:0;const f=w.querySelector(".fb");f.className="fb "+s;
+f.innerHTML=`<strong>${s==="ok"?"Acertou!":s==="no"?"Não foi dessa vez.":"Deixou em branco."} Gabarito: ${lab} · ${p>0?"+":""}${fmt(p)} ponto(s)</strong>${it.e}`;upd();}
+function tab(q){teoria.classList.toggle("hide",q);questoes.classList.toggle("hide",!q);tT.classList.toggle("on",!q);tQ.classList.toggle("on",q);window.scrollTo({top:0})}
+tT.onclick=()=>tab(false);tQ.onclick=()=>tab(true);goQ.onclick=()=>tab(true);
+again.onclick=()=>{res={};render();window.scrollTo({top:0,behavior:"smooth"})};render();
+</script></main><script src="config.js"></script><script src="salvar.js"></script></body></html>
